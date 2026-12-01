@@ -33,6 +33,16 @@ Diagnosing the running system needs credentials, so it lives in a separate priva
 | `search_logs` | Read-only queries against the Seq log store. *"Why is the Harem source stale?"* |
 | `get_pipeline_status` | Latest Azure DevOps build and deploy for the backend. *"Did the last deploy go out?"* |
 
+### How the private companion stays safe
+
+Giving an assistant access to production is only reasonable if each path is narrow and read-only.
+
+- **Logs.** Seq listens only on the host's loopback. The server reaches it over SSH with a dedicated key that is allowed to run one fixed `curl` command and nothing else (`restrict,command=...` in `authorized_keys`). The filter and the Seq API key are sent to `curl` on stdin, so nothing the model chooses is ever placed on a command line. The API key is read-only.
+- **Builds.** Azure DevOps is queried with a personal access token scoped to Build: Read, with a short expiry.
+- **Pull requests.** Calls go through the `gh` CLI with an argument list, never a shell string, and the repository name is validated first.
+- **Output.** Everything returned to the model passes through a redactor that masks known secrets, GitHub tokens and credential headers.
+- **Secrets.** They live only in the server's environment, not in the repo, the logs or the model's context.
+
 ## Use it with Claude Code
 
 ```bash
