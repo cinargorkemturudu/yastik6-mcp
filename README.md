@@ -31,7 +31,6 @@ Diagnosing the running system needs credentials, so it lives in a separate priva
 | `get_pr_status` | Open pull requests and CI check results. *"Is the PR green, and why did the build fail?"* |
 | `search_logs` | Read-only queries against the Seq log store. *"Why is the Harem source stale?"* |
 | `get_pipeline_status` | Latest Azure DevOps build and deploy for the backend. *"Did the last deploy go out?"* |
-| `get_cloud_status` | Oracle Cloud instance state (optional, last). *"Is the host up?"* |
 
 ## Use it with Claude Code
 
