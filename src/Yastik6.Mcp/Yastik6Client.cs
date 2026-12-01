@@ -18,6 +18,10 @@ public sealed record MarketSnapshot(IReadOnlyList<PriceItem> Items, DateTimeOffs
 
 public sealed record PublicApiIndex(string RateLimit, IReadOnlyList<string> ProductCodes);
 
+public sealed record PricePoint(DateTimeOffset TimestampUtc, decimal Price);
+
+public sealed record PriceHistory(string ProductCode, int Range, IReadOnlyList<PricePoint> Points);
+
 public sealed record HealthStatus(string Status, int HttpStatus);
 
 public sealed class ApiException(HttpStatusCode status, string message) : Exception(message)
@@ -35,6 +39,9 @@ public sealed class Yastik6Client(HttpClient http)
 
     public Task<PublicApiIndex> GetIndexAsync(CancellationToken ct = default) =>
         GetJsonAsync<PublicApiIndex>("/api/public", ct);
+
+    public Task<PriceHistory> GetHistoryAsync(string productCode, string range, CancellationToken ct = default) =>
+        GetJsonAsync<PriceHistory>($"/api/public/history/{Uri.EscapeDataString(productCode)}?range={Uri.EscapeDataString(range)}", ct);
 
     public async Task<HealthStatus> GetHealthAsync(CancellationToken ct = default)
     {
