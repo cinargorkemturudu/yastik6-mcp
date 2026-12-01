@@ -19,6 +19,20 @@ It talks only to the keyless public tier (`https://yastik6.net/api/public`), so 
 
 Every tool is annotated `readOnlyHint`, and the server only ever issues `GET` requests.
 
+## Scope
+
+Because this server only reads the public tier, it sees exactly what any visitor sees. It can tell an assistant what the market looks like and how fresh each source is, which is enough to spot a stale provider, but not why a provider went stale. It has no access to logs, CI or deployments, so its diagnostic use is deliberately limited.
+
+## Private companion server
+
+Diagnosing the running system needs credentials, so it lives in a separate private server that is not part of this repository (the source stays private). Every tool is read-only, and secrets stay in that server's environment, never in the repo or in the model's context.
+
+| Tool | Use case |
+|---|---|
+| `get_pr_status` | Open pull requests and CI check results. *"Is the PR green, and why did the build fail?"* |
+| `search_logs` | Read-only queries against the Seq log store. *"Why is the Harem source stale?"* |
+| `get_pipeline_status` | Latest Azure DevOps build and deploy for the backend. *"Did the last deploy go out?"* |
+
 ## Use it with Claude Code
 
 ```bash
