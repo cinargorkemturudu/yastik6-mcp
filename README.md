@@ -13,6 +13,7 @@ It talks only to the keyless public tier (`https://yastik6.net/api/public`), so 
 | Tool | What it returns |
 |---|---|
 | `get_market_prices` | Latest bid/ask, optionally filtered by `type` or `productCode`, plus the age of each data source so a stale provider stands out |
+| `get_price_history` | Price series for one asset over `Day`, `Week` or `Month` (a point about every 15 minutes), thinned to `maxPoints` evenly spaced points |
 | `list_product_codes` | Valid product codes and the API's rate limit |
 | `get_health` | Liveness of the production API |
 
